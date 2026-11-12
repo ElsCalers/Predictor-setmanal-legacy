@@ -78,6 +78,8 @@ def save_model(model, filename):
 
     path = f"models/{filename}"
 
+    st.write("Guardando:", path)
+
     model_bytes = pickle.dumps(model)
 
     encoded = base64.b64encode(
@@ -95,8 +97,11 @@ def save_model(model, filename):
             sha=existing.sha
         )
 
-    except UnknownObjectException:
+    except Exception as e::
 
+        st.write("Excepción:", type(e).__name__)
+        st.write("Mensaje:", str(e))
+        
         repo.create_file(
             path=path,
             message=f"Create {filename}",
