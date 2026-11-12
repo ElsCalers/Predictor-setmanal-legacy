@@ -9,7 +9,12 @@ from src.data_loader import (
 from src.train_model import train
 from src.predict import predict
 
-st.set_page_config (
+
+# ===================================================
+# CONFIGURACIÓN
+# ===================================================
+
+st.set_page_config(
     page_title="Random Forest Trading",
     layout="wide"
 )
@@ -31,9 +36,7 @@ menu = st.sidebar.radio(
 
 if menu == "Adquisición":
 
-    st.header(
-        "Descarga de datos"
-    )
+    st.header("Descarga de datos")
 
     ticker = st.text_input(
         "Ticker",
@@ -42,32 +45,41 @@ if menu == "Adquisición":
 
     start = st.date_input(
         "Inicio",
-        pd.to_datetime(
-            "2015-01-01"
-        )
+        value=pd.to_datetime("2015-01-01")
     )
 
     end = st.date_input(
-        "Fin"
+        "Fin",
+        value=pd.Timestamp.today()
     )
 
-    if st.button(
-        "Descargar"
-    ):
+    if st.button("Descargar"):
 
-        df = download_data(
-            ticker,
-            str(start),
-            str(end)
-        )
+        try:
 
-        st.success(
-            f"{len(df)} registros descargados"
-        )
+            with st.spinner(
+                "Descargando datos..."
+            ):
 
-        st.dataframe(
-            df.tail()
-        )
+                df = download_data(
+                    ticker,
+                    str(start),
+                    str(end)
+                )
+
+            st.success(
+                f"{len(df)} registros descargados y guardados en GitHub"
+            )
+
+            st.dataframe(
+                df.tail(20)
+            )
+
+        except Exception as e:
+
+            st.error(
+                f"Error: {str(e)}"
+            )
 
 # ===================================================
 # ENTRENAMIENTO
@@ -88,15 +100,39 @@ elif menu == "Entrenamiento":
         "Entrenar"
     ):
 
-        df = load_data(
-            ticker
-        )
+        try:
 
-        accuracy = train(df)
+            with st.spinner(
+                "Cargando datos..."
+            ):
 
-        st.success(
-            f"Accuracy: {accuracy:.3f}"
-        )
+                df = load_data(
+                    ticker
+                )
+
+            with st.spinner(
+                "Entrenando modelo..."
+            ):
+
+                accuracy = train(
+                    df,
+                    ticker
+                )
+
+            st.success(
+                f"Modelo {ticker.upper()} entrenado y guardado en GitHub"
+            )
+
+            st.metric(
+                label="Accuracy",
+                value=f"{accuracy:.3f}"
+            )
+
+        except Exception as e:
+
+            st.error(
+                f"Error: {str(e)}"
+            )
 
 # ===================================================
 # PREDICCIÓN
@@ -117,36 +153,57 @@ elif menu == "Predicción":
         "Generar"
     ):
 
-        df = load_data(
-            ticker
-        )
+        try:
 
-        result = predict(df)
+            with st.spinner(
+                "Generando predicciones..."
+            ):
 
-        st.dataframe(
-            result.tail(20)
-        )
+                df = load_data(
+                    ticker
+                )
 
-        latest = result.iloc[-1]
+                result = predict(
+                    df,
+                    ticker
+                )
 
-        st.metric(
-            "Probabilidad suba",
-            f"{latest['prob_up']:.2%}"
-        )
-
-        st.metric(
-            "Probabilidad baje",
-            f"{latest['prob_down']:.2%}"
-        )
-
-        if latest["signal"] == 1:
-
-            st.success(
-                "SEÑAL COMPRA"
+            st.dataframe(
+                result.tail(20)
             )
 
-        else:
+            latest = result.iloc[-1]
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+
+                st.metric(
+                    "Probabilidad suba",
+                    f"{latest['prob_up']:.2%}"
+                )
+
+            with col2:
+
+                st.metric(
+                    "Probabilidad baje",
+                    f"{latest['prob_down']:.2%}"
+                )
+
+            if int(latest["signal"]) == 1:
+
+                st.success(
+                    "📈 SEÑAL COMPRA"
+                )
+
+            else:
+
+                st.error(
+                    "📉 SEÑAL VENTA"
+                )
+
+        except Exception as e:
 
             st.error(
-                "SEÑAL VENTA"
+                f"Error: {str(e)}"
             )
