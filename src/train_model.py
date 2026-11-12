@@ -41,6 +41,10 @@ def train(df):
         pred
     )
 
-    save_model( model, "model.pkl" )
+    save_model(
+        model,
+        f"{ticker}.pkl"
+    )
+
 
     return acc
