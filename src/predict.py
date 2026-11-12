@@ -1,37 +1,120 @@
-from src.feature_engineering import (
-    add_features,
-    FEATURES
+import streamlit as st
+import pandas as pd
+
+from src.data_loader import (
+    download_data,
+    load_data
 )
 
-from src.github_storage import (
-    load_model
+from src.train_model import (
+    train
 )
 
+from src.predict import (
+    predict
+)
 
-def predict(df, ticker):
+# =====================================================
+# CONFIGURACIÓN
+# =====================================================
 
-    ticker = ticker.upper()
+st.set_page_config(
+    page_title="Random Forest Trading",
+    page_icon="📈",
+    layout="wide"
+)
 
-    model = load_model(
-        f"{ticker}.pkl"
+st.title("📈 Predicción Bursátil con Random Forest")
+
+st.markdown(
+    """
+    Flujo de trabajo:
+
+    1. **Adquisición** → Descarga datos desde Yahoo Finance y los guarda en GitHub.
+    2. **Entrenamiento** → Entrena un modelo Random Forest y lo guarda en GitHub.
+    3. **Predicción** → Carga el modelo y genera señales.
+    """
+)
+
+# =====================================================
+# MENÚ
+# =====================================================
+
+menu = st.sidebar.radio(
+    "Selecciona una opción",
+    [
+        "Adquisición",
+        "Entrenamiento",
+        "Predicción"
+    ]
+)
+
+# =====================================================
+# ADQUISICIÓN
+# =====================================================
+
+if menu == "Adquisición":
+
+    st.header("📥 Descarga de datos")
+
+    ticker = st.text_input(
+        "Ticker",
+        value="AAPL"
     )
 
-    df = add_features(df)
+    start = st.date_input(
+        "Fecha inicio",
+        value=pd.to_datetime("2015-01-01")
+    )
 
-    X = df[FEATURES]
+    end = st.date_input(
+        "Fecha fin"
+    )
 
-    probs = model.predict_proba(X)
+    if st.button("Descargar datos"):
 
-    df["prob_down"] = probs[:, 0]
-    df["prob_up"] = probs[:, 1]
+        try:
 
-    df["signal"] = model.predict(X)
+            with st.spinner(
+                "Descargando datos..."
+            ):
 
-    return df[
-        [
-            "Close",
-            "prob_down",
-            "prob_up",
-            "signal"
-        ]
-    ]
+                df = download_data(
+                    ticker=ticker,
+                    start_date=str(start),
+                    end_date=str(end)
+                )
+
+            st.success(
+                f"✅ {len(df)} registros descargados y guardados en GitHub"
+            )
+
+            st.dataframe(
+                df.tail(20)
+            )
+
+        except Exception as e:
+
+            st.error(
+                f"Error: {str(e)}"
+            )
+
+# =====================================================
+# ENTRENAMIENTO
+# =====================================================
+
+elif menu == "Entrenamiento":
+
+    st.header("🧠 Entrenamiento del modelo")
+
+    ticker = st.text_input(
+        "Ticker",
+        value="AAPL"
+    )
+
+    if st.button("Entrenar modelo"):
+
+        try:
+
+            with st.spinner(
+           
