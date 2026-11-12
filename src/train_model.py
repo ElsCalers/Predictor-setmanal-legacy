@@ -43,9 +43,4 @@ def train(df):
 
     save_model( model, "model.pkl" )
 
-        pickle.dump(
-            model,
-            f
-        )
-
     return acc
