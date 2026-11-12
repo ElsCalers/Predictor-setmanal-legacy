@@ -1,16 +1,23 @@
-import pickle
-
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
-from src.github_storage import ( save_model )
 
 from src.feature_engineering import (
     add_features,
     FEATURES
 )
 
+from src.github_storage import (
+    save_model
+)
 
-def train(df):
+
+def train(df, ticker):
+    """
+    Entrena un Random Forest y guarda
+    el modelo en GitHub usando el ticker.
+    """
+
+    ticker = ticker.upper()
 
     df = add_features(df)
 
@@ -19,11 +26,11 @@ def train(df):
 
     split = int(len(df) * 0.8)
 
-    X_train = X[:split]
-    X_test = X[split:]
+    X_train = X.iloc[:split]
+    X_test = X.iloc[split:]
 
-    y_train = y[:split]
-    y_test = y[split:]
+    y_train = y.iloc[:split]
+    y_test = y.iloc[split:]
 
     model = RandomForestClassifier(
         n_estimators=300,
@@ -36,15 +43,8 @@ def train(df):
 
     pred = model.predict(X_test)
 
-    acc = accuracy_score(
+    accuracy = accuracy_score(
         y_test,
         pred
     )
 
-    save_model(
-        model,
-        f"{ticker}.pkl"
-    )
-
-
-    return acc
