@@ -2,6 +2,7 @@ import pickle
 
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
+from src.github_storage import ( save_model )
 
 from src.feature_engineering import (
     add_features,
@@ -40,10 +41,7 @@ def train(df):
         pred
     )
 
-    with open(
-        "models/model.pkl",
-        "wb"
-    ) as f:
+    save_model( model, "model.pkl" )
 
         pickle.dump(
             model,
