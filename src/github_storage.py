@@ -1,6 +1,5 @@
 import base64
 import pickle
-
 from io import StringIO
 
 import pandas as pd
@@ -10,15 +9,7 @@ from github import Github
 from github.GithubException import UnknownObjectException
 
 
-# =====================================================
-# CONEXIÓN GITHUB
-# =====================================================
-
 def get_repo():
-    """
-    Obtiene el repositorio configurado
-    en Streamlit Secrets.
-    """
 
     token = st.secrets["GITHUB_TOKEN"]
     repo_name = st.secrets["GITHUB_REPO"]
@@ -28,14 +19,11 @@ def get_repo():
     return github.get_repo(repo_name)
 
 
-# =====================================================
-# DATAFRAMES (CSV)
-# =====================================================
+# ==================================================
+# DATAFRAMES
+# ==================================================
 
-def save_dataframe(df: pd.DataFrame, filename: str):
-    """
-    Guarda un dataframe como CSV en GitHub.
-    """
+def save_dataframe(df, filename):
 
     repo = get_repo()
 
@@ -45,13 +33,13 @@ def save_dataframe(df: pd.DataFrame, filename: str):
 
     try:
 
-        existing_file = repo.get_contents(path)
+        existing = repo.get_contents(path)
 
         repo.update_file(
             path=path,
             message=f"Update {filename}",
             content=csv_content,
-            sha=existing_file.sha
+            sha=existing.sha
         )
 
     except UnknownObjectException:
@@ -63,6 +51,71 @@ def save_dataframe(df: pd.DataFrame, filename: str):
         )
 
 
-def load_dataframe(filename: str) -> pd.DataFrame:
-    """
-    Carga un 
+def load_dataframe(filename):
+
+    repo = get_repo()
+
+    path = f"data/{filename}"
+
+    file = repo.get_contents(path)
+
+    csv_content = file.decoded_content.decode("utf-8")
+
+    return pd.read_csv(
+        StringIO(csv_content),
+        index_col=0,
+        parse_dates=True
+    )
+
+
+# ==================================================
+# MODELOS
+# ==================================================
+
+def save_model(model, filename):
+
+    repo = get_repo()
+
+    path = f"models/{filename}"
+
+    model_bytes = pickle.dumps(model)
+
+    encoded = base64.b64encode(
+        model_bytes
+    ).decode("utf-8")
+
+    try:
+
+        existing = repo.get_contents(path)
+
+        repo.update_file(
+            path=path,
+            message=f"Update {filename}",
+            content=encoded,
+            sha=existing.sha
+        )
+
+    except UnknownObjectException:
+
+        repo.create_file(
+            path=path,
+            message=f"Create {filename}",
+            content=encoded
+        )
+
+
+def load_model(filename):
+
+    repo = get_repo()
+
+    path = f"models/{filename}"
+
+    file = repo.get_contents(path)
+
+    model_bytes = base64.b64decode(
+        file.decoded_content
+    )
+
+    return pickle.loads(
+        model_bytes
+    )
