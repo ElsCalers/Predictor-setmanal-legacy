@@ -12,10 +12,6 @@ from src.github_storage import (
 
 
 def train(df, ticker):
-    """
-    Entrena un Random Forest y guarda
-    el modelo en GitHub usando el ticker.
-    """
 
     ticker = ticker.upper()
 
@@ -39,12 +35,23 @@ def train(df, ticker):
         random_state=42
     )
 
-    model.fit(X_train, y_train)
+    model.fit(
+        X_train,
+        y_train
+    )
 
-    pred = model.predict(X_test)
+    pred = model.predict(
+        X_test
+    )
 
     accuracy = accuracy_score(
         y_test,
         pred
     )
 
+    save_model(
+        model,
+        f"{ticker}.pkl"
+    )
+
+    return accuracy
