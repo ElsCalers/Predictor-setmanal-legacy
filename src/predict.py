@@ -9,7 +9,7 @@ from src.feature_engineering import (
 
 def predict(df):
 
-    model = load_model( "model.pkl" )
+    model = load_model( f"{ticker}.pkl" )
 
     df = add_features(df)
 
