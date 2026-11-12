@@ -97,7 +97,7 @@ def save_model(model, filename):
             sha=existing.sha
         )
 
-    except Exception as e::
+    except Exception as e:
 
         st.write("Excepción:", type(e).__name__)
         st.write("Mensaje:", str(e))
