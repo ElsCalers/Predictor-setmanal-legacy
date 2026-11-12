@@ -7,14 +7,10 @@ from src.github_storage import (
 
 
 def download_data(
-    ticker: str,
-    start_date: str,
-    end_date: str
+    ticker,
+    start_date,
+    end_date
 ):
-    """
-    Descarga datos desde Yahoo Finance
-    y los guarda en GitHub.
-    """
 
     ticker = ticker.upper()
 
@@ -34,15 +30,11 @@ def download_data(
 
 
 def load_data(
-    ticker: str
+    ticker
 ):
-    """
-    Carga datos desde GitHub.
-    """
 
     ticker = ticker.upper()
 
     return load_dataframe(
         f"{ticker}.csv"
     )
-
