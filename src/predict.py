@@ -1,15 +1,20 @@
-import pickle
-
-from src.github_storage import ( load_model )
 from src.feature_engineering import (
     add_features,
     FEATURES
 )
 
+from src.github_storage import (
+    load_model
+)
 
-def predict(df):
 
-    model = load_model( f"{ticker}.pkl" )
+def predict(df, ticker):
+
+    ticker = ticker.upper()
+
+    model = load_model(
+        f"{ticker}.pkl"
+    )
 
     df = add_features(df)
 
