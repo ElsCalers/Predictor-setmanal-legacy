@@ -1,11 +1,7 @@
-import yfinance as yf
-import pandas as pd
-
-
 def download_data(
-    ticker: str,
-    start_date: str,
-    end_date: str
+    ticker,
+    start_date,
+    end_date
 ):
 
     df = yf.download(
@@ -15,15 +11,16 @@ def download_data(
         auto_adjust=True
     )
 
-    df.to_csv(f"data/{ticker}.csv")
+    save_dataframe(
+        df,
+        f"{ticker}.csv"
+    )
 
     return df
 
 
-def load_data(ticker: str):
+def load_data(ticker):
 
-    return pd.read_csv(
-        f"data/{ticker}.csv",
-        index_col=0,
-        parse_dates=True
+    return load_dataframe(
+        f"{ticker}.csv"
     )
