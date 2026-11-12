@@ -9,7 +9,7 @@ from src.data_loader import (
 from src.train_model import train
 from src.predict import predict
 
-st.set_page_config(
+st.set_page_config (
     page_title="Random Forest Trading",
     layout="wide"
 )
