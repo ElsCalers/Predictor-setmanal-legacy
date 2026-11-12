@@ -3,6 +3,4 @@ yfinance
 pandas
 numpy
 scikit-learn
-matplotlib 
-joblib
 PyGithub
