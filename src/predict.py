@@ -1,5 +1,6 @@
 import pickle
 
+from src.github_storage import ( load_model )
 from src.feature_engineering import (
     add_features,
     FEATURES
@@ -8,12 +9,7 @@ from src.feature_engineering import (
 
 def predict(df):
 
-    with open(
-        "models/model.pkl",
-        "rb"
-    ) as f:
-
-        model = pickle.load(f)
+    model = load_model( "model.pkl" )
 
     df = add_features(df)
 
