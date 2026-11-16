@@ -126,6 +126,6 @@ def load_model(filename):
     )
 
     return pickle.loads(
-        model_bytes
+        model_bytes,
         encoding="latin1"
     )
