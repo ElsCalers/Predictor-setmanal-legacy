@@ -168,6 +168,7 @@ elif menu == "Predicción":
                     df,
                     ticker
                 )
+                st.write ("después de predict")
 
             st.dataframe(
                 result.tail(20)
