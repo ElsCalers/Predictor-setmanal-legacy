@@ -159,16 +159,14 @@ elif menu == "Predicción":
                 "Generando predicciones..."
             ):
 
-                st.write("antes de load_data")
                 df = load_data(
                     ticker
                 )
-                st.write ("antes de predict")
+
                 result = predict(
                     df,
                     ticker
                 )
-                st.write ("después de predict")
 
             st.dataframe(
                 result.tail(20)
