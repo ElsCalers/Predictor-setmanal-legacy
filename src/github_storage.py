@@ -116,7 +116,9 @@ def load_model(filename):
     path = f"models/{filename}"
 
     file = repo.get_contents(path)
-
+    
+    encoded_model = file.decoded_content.decode( "utf-8" )
+    
     model_bytes = base64.b64decode(
         file.decoded_content
     )
