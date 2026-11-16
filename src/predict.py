@@ -27,8 +27,8 @@ def predict(df, ticker):
     X = df[FEATURES]
 
     probabilities = model.predict_proba(X)
-
-   st.write("4. Probabilidades calculadas")
+    
+    st.write("4. Probabilidades calculadas")
 
     df["prob_down"] = probabilities[:, 0]
     df["prob_up"] = probabilities[:, 1]
