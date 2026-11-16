@@ -12,23 +12,23 @@ def predict(df, ticker):
 
     ticker = ticker.upper()
 
-    print("1. Antes de cargar modelo")
+    st.write("1. Antes de cargar modelo")
 
     model = load_model(
         f"{ticker}.pkl"
     )
 
-    print("2. Modelo cargado")
+    st.write("2. Modelo cargado")
 
     df = add_features(df)
 
-    print("3. Features generadas")
+    st.write("3. Features generadas")
 
     X = df[FEATURES]
 
     probabilities = model.predict_proba(X)
 
-    print("4. Probabilidades calculadas")
+   st.write("4. Probabilidades calculadas")
 
     df["prob_down"] = probabilities[:, 0]
     df["prob_up"] = probabilities[:, 1]
