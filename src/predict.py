@@ -1,3 +1,5 @@
+import streamlit as st
+
 from src.feature_engineering import (
     add_features,
     FEATURES
