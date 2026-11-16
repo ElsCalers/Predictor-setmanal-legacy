@@ -109,39 +109,24 @@ def save_model(model, filename):
         )
 
 
-import streamlit as st
-
 def load_model(filename):
 
     repo = get_repo()
 
     path = f"models/{filename}"
 
-    st.write("LM1")
-
     file = repo.get_contents(path)
 
-    st.write("LM2")
+    content = file.decoded_content
 
-    encoded_model = file.decoded_content
-    if isinstance(encoded_model, bytes): 
-        encoded_model = encoded_model.decode("ascii")    
-
-    st.write("LM3")
+    if isinstance(content, bytes):
+        content = content.decode("ascii")
 
     model_bytes = base64.b64decode(
-        encoded_model
+        content
     )
 
-    st.write("LM4")
-
-    model = pickle.loads(
+    return pickle.loads(
         model_bytes
     )
 
-    st.write("LM5")
-
-    return model
-
-    
-    return model
