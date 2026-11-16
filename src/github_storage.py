@@ -112,9 +112,11 @@ def save_model(model, filename):
 def load_model(filename):
 
     repo = get_repo()
-
+    st.write(type("después de repo")    
+             
     path = f"models/{filename}"
-
+    st.write(type("después de path")
+             
     file = repo.get_contents(path)
 
     st.write(type(file.decoded_content))
