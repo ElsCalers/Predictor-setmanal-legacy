@@ -117,10 +117,12 @@ def load_model(filename):
 
     file = repo.get_contents(path)
     
-    encoded_model = file.decoded_content.decode( "utf-8" )
+    encoded_model = file.decoded_content.decode( 
+        "utf-8" 
+    )
     
-    model_bytes = base64.b64decode(
-        file.decoded_content
+    model_bytes = base64.b64decode( 
+        encoded_model 
     )
 
     return pickle.loads(
