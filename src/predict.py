@@ -9,30 +9,30 @@ from src.github_storage import (
 
 
 def predict(df, ticker):
-    """
-    Genera predicciones usando el modelo
-    asociado al ticker.
-    """
 
     ticker = ticker.upper()
 
-    # Cargar modelo desde GitHub
+    print("1. Antes de cargar modelo")
+
     model = load_model(
         f"{ticker}.pkl"
     )
 
-    # Generar features
+    print("2. Modelo cargado")
+
     df = add_features(df)
+
+    print("3. Features generadas")
 
     X = df[FEATURES]
 
-    # Probabilidades
     probabilities = model.predict_proba(X)
+
+    print("4. Probabilidades calculadas")
 
     df["prob_down"] = probabilities[:, 0]
     df["prob_up"] = probabilities[:, 1]
 
-    # Predicción binaria
     df["signal"] = model.predict(X)
 
     return df[
@@ -43,3 +43,4 @@ def predict(df, ticker):
             "signal"
         ]
     ]
+
