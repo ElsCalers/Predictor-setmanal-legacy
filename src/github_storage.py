@@ -123,9 +123,9 @@ def load_model(filename):
 
     st.write("LM2")
 
-    encoded_model = file.decoded_content.decode(
-        "utf-8"
-    )
+    encoded_model = file.decoded_content
+    if isinstance(encoded_model, bytes): 
+        encoded_model = encoded_model.decode("ascii")    
 
     st.write("LM3")
 
