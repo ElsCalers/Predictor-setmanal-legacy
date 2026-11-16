@@ -117,6 +117,8 @@ def load_model(filename):
 
     file = repo.get_contents(path)
 
+    st.write(type(file.decoded_content))
+    
     content = file.decoded_content
 
     if isinstance(content, bytes):
