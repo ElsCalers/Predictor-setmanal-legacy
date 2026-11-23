@@ -1,5 +1,6 @@
 import base64
 import pickle
+import requests
 from io import StringIO
 
 import pandas as pd
@@ -78,13 +79,11 @@ def save_model(model, filename):
 
     path = f"models/{filename}"
 
-    st.write("Guardando:", path)
-
     model_bytes = pickle.dumps(model)
 
-    encoded = base64.b64encode(
+    content = base64.b64encode(
         model_bytes
-    ).decode("utf-8")
+    ).decode("ascii")
 
     try:
 
@@ -93,19 +92,16 @@ def save_model(model, filename):
         repo.update_file(
             path=path,
             message=f"Update {filename}",
-            content=encoded,
+            content=content,
             sha=existing.sha
         )
 
-    except Exception as e:
+    except Exception:
 
-        st.write("Excepción:", type(e).__name__)
-        st.write("Mensaje:", str(e))
-        
         repo.create_file(
             path=path,
             message=f"Create {filename}",
-            content=encoded
+            content=content
         )
 
 def load_model(filename):
@@ -116,16 +112,22 @@ def load_model(filename):
 
     file = repo.get_contents(path)
 
-    # Leer directamente el contenido
-    content = file.content
+    response = requests.get(
+        file.download_url
+    )
+
+    response.raise_for_status()
+
+    encoded_model = response.text
 
     model_bytes = base64.b64decode(
-        content
+        encoded_model
     )
 
     return pickle.loads(
         model_bytes
     )
+
 
 
 
