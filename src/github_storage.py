@@ -114,31 +114,18 @@ def load_model(filename):
 
     path = f"models/{filename}"
 
-    st.write("LM1")
-    st.write("Ruta:", path)
+    file = repo.get_contents(path)
 
-    try:
-
-        file = repo.get_contents(path)
-
-        st.write("LM2")
-
-    except Exception as e:
-
-        st.error(
-            f"GET_CONTENTS: {type(e).__name__}: {e}"
-        )
-
-        raise
-
-    encoded_model = file.decoded_content.decode("utf-8")
+    # Leer directamente el contenido
+    content = file.content
 
     model_bytes = base64.b64decode(
-        encoded_model
+        content
     )
 
     return pickle.loads(
         model_bytes
     )
+
 
 
