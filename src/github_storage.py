@@ -108,29 +108,37 @@ def save_model(model, filename):
             content=encoded
         )
 
-
 def load_model(filename):
 
     repo = get_repo()
-    st.write(type("después de repo")    
-             
+
     path = f"models/{filename}"
-    st.write(type("después de path")
-             
-    file = repo.get_contents(path)
 
-    st.write(type(file.decoded_content))
-    
-    content = file.decoded_content
+    st.write("LM1")
+    st.write("Ruta:", path)
 
-    if isinstance(content, bytes):
-        content = content.decode("ascii")
+    try:
+
+        file = repo.get_contents(path)
+
+        st.write("LM2")
+
+    except Exception as e:
+
+        st.error(
+            f"GET_CONTENTS: {type(e).__name__}: {e}"
+        )
+
+        raise
+
+    encoded_model = file.decoded_content.decode("utf-8")
 
     model_bytes = base64.b64decode(
-        content
+        encoded_model
     )
 
     return pickle.loads(
         model_bytes
     )
+
 
