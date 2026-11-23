@@ -1,5 +1,6 @@
 import streamlit as st
 import pandas as pd
+import traceback
 
 from src.data_loader import (
     download_data,
@@ -206,4 +207,7 @@ elif menu == "Predicción":
 
             st.error(
                 f"Error: {str(e)}"
+            )
+            st.code(
+                traceback.format_exc()
             )
