@@ -37,7 +37,7 @@ menu = st.sidebar.radio(
 
 if menu == "Adquisició":
 
-    st.header("Descárrega de dades")
+    st.header("Descàrrega de dades")
 
     ticker = st.text_input(
         "Ticker",
