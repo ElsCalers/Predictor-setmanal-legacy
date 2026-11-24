@@ -115,18 +115,67 @@ elif menu == "Entrenament":
                 "Entrenant model..."
             ):
 
-                accuracy = train(
-                    df,
-                    ticker
-                )
+            result = train(
+                df,
+                ticker
+            )
 
             st.success(
                 f"Model {ticker.upper()} entrenat i arxivat a GitHub"
             )
 
-            st.metric(
-                label="Accuracy",
-                value=f"{accuracy:.3f}"
+            col1, col2, col3, col4 = st.columns(4)
+
+            with col1:
+                st.metric(
+                    "Accuracy",
+                    f"{result['accuracy']:.3f}"
+                )
+
+            with col2:
+                st.metric(
+                    "Precision",
+                    f"{result['precision']:.3f}"
+                )
+
+            with col3:
+                st.metric(
+                    "Recall",
+                    f"{result['recall']:.3f}"
+                )
+
+            with col4:
+                st.metric(
+                    "F1",
+                    f"{result['f1']:.3f}"
+                )
+
+            st.subheader(
+                "Importancia de variables"
+            )
+
+            importance_df = pd.DataFrame(
+                result["feature_importance"].items(),
+                columns=[
+                    "Feature",
+                    "Importance"
+                ]
+            )
+            
+            importance_df = importance_df.sort_values(
+                "Importance",
+                ascending=False
+            )
+            
+            st.dataframe(
+                importance_df,
+                use_container_width=True
+            )
+            
+            st.bar_chart(
+                importance_df.set_index(
+                    "Feature"
+                )
             )
 
         except Exception as e:
