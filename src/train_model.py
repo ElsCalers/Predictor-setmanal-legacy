@@ -34,9 +34,9 @@ def train(df, ticker):
     y_test = y.iloc[split:]
 
     model = RandomForestClassifier(
-        n_estimators=300,
-        max_depth=8,
-        min_samples_leaf=10,
+        n_estimators=500,
+        max_depth=12,
+        min_samples_leaf=5,
         random_state=42
     )
 
