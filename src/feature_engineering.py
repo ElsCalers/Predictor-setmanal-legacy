@@ -14,6 +14,7 @@ def add_features(df):
     df["ret_10d"] = df["Close"].pct_change(10)
     df["ret_20d"] = df["Close"].pct_change(20)
     df["ret_60d"] = df["Close"].pct_change(60)
+    df["ret_120d"] = df["Close"].pct_change(120)
 
     # =====================================================
     # MEDIAS MÓVILES
@@ -33,6 +34,10 @@ def add_features(df):
 
     df["trend_10_50"] = (
         df["sma_10"] / df["sma_50"] - 1
+    )
+
+    df["sma50_slope"] = (
+        df["sma_50"].pct_change(20)
     )
 
     # =====================================================
@@ -58,6 +63,21 @@ def add_features(df):
     )
 
     # =====================================================
+    # RANGO DIARIO
+    # =====================================================
+
+    df["range_pct"] = (
+        (df["High"] - df["Low"])
+        / df["Close"]
+    )
+
+    df["atr20"] = (
+        df["range_pct"]
+        .rolling(20)
+        .mean()
+    )
+
+    # =====================================================
     # VOLUMEN
     # =====================================================
 
@@ -72,17 +92,34 @@ def add_features(df):
         / df["volume_sma20"]
     )
 
+    volume_mean = (
+        df["Volume"]
+        .rolling(20)
+        .mean()
+    )
+
+    volume_std = (
+        df["Volume"]
+        .rolling(20)
+        .std()
+    )
+
+    df["volume_zscore"] = (
+        df["Volume"]
+        - volume_mean
+    ) / volume_std
+
     # =====================================================
     # MÁXIMOS Y MÍNIMOS
     # =====================================================
 
-    rolling_max = (
+    rolling_max_60 = (
         df["Close"]
         .rolling(60)
         .max()
     )
 
-    rolling_min = (
+    rolling_min_60 = (
         df["Close"]
         .rolling(60)
         .min()
@@ -90,12 +127,26 @@ def add_features(df):
 
     df["dist_max_60"] = (
         df["Close"]
-        / rolling_max - 1
+        / rolling_max_60
+        - 1
     )
 
     df["dist_min_60"] = (
         df["Close"]
-        / rolling_min - 1
+        / rolling_min_60
+        - 1
+    )
+
+    rolling_max_252 = (
+        df["Close"]
+        .rolling(252)
+        .max()
+    )
+
+    df["dist_max_252"] = (
+        df["Close"]
+        / rolling_max_252
+        - 1
     )
 
     # =====================================================
@@ -135,7 +186,8 @@ def add_features(df):
     future_return = (
         df["Close"]
         .shift(-5)
-        / df["Close"] - 1
+        / df["Close"]
+        - 1
     )
 
     df["target"] = (
@@ -146,7 +198,7 @@ def add_features(df):
 
 
 # =====================================================
-# FEATURES UTILIZADAS
+# FEATURES
 # =====================================================
 
 FEATURES = [
@@ -157,25 +209,30 @@ FEATURES = [
     "ret_10d",
     "ret_20d",
     "ret_60d",
+    "ret_120d",
 
     # Tendencia
     "dist_sma10",
     "dist_sma20",
     "trend_10_50",
+    "sma50_slope",
 
     # Volatilidad
     "volatility_5",
     "volatility_20",
     "volatility_60",
+    "atr20",
 
     # Volumen
     "relative_volume",
+    "volume_zscore",
 
     # Posición en rango
     "dist_max_60",
     "dist_min_60",
+    "dist_max_252",
 
-    # Momentum RSI
+    # RSI
     "RSI",
     "rsi_centered"
 ]
