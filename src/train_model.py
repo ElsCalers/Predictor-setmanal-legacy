@@ -35,7 +35,7 @@ def train(df, ticker):
 
     model = RandomForestClassifier(
         n_estimators=1000,
-        max_depth=12,
+        max_depth=15,
         min_samples_leaf=5,
         random_state=42
     )
