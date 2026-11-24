@@ -152,7 +152,6 @@ def add_features(df):
 FEATURES = [
 
     # Momentum
-    "ret_1d",
     "ret_5d",
     "ret_10d",
     "ret_20d",
