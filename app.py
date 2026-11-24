@@ -171,12 +171,6 @@ elif menu == "Entrenament":
                     importance_df,
                     use_container_width=True
                 )
-                
-                st.bar_chart(
-                    importance_df.set_index(
-                        "Feature"
-                    )
-                )
 
         except Exception as e:
 
