@@ -16,28 +16,28 @@ from src.predict import predict
 # ===================================================
 
 st.set_page_config(
-    page_title="Random Forest Trading",
+    page_title="Predictor semanal",
     layout="wide"
 )
 
-st.title("📈 Random Forest Trading")
+st.title("📈 Predictor semanal")
 
 menu = st.sidebar.radio(
     "Menú",
     [
-        "Adquisición",
-        "Entrenamiento",
-        "Predicción"
+        "Adquisició",
+        "Entrenament",
+        "Predicció"
     ]
 )
 
 # ===================================================
-# ADQUISICIÓN
+# ADQUISICIÓ
 # ===================================================
 
-if menu == "Adquisición":
+if menu == "Adquisició":
 
-    st.header("Descarga de datos")
+    st.header("Descárrega de dades")
 
     ticker = st.text_input(
         "Ticker",
@@ -45,12 +45,12 @@ if menu == "Adquisición":
     )
 
     start = st.date_input(
-        "Inicio",
+        "Inici",
         value=pd.to_datetime("2021-01-01")
     )
 
     end = st.date_input(
-        "Fin",
+        "Fi",
         value=pd.Timestamp.today()
     )
 
@@ -69,7 +69,7 @@ if menu == "Adquisición":
                 )
 
             st.success(
-                f"{len(df)} registros descargados y guardados en GitHub"
+                f"{len(df)} registres descarregats i arxivats a GitHub"
             )
 
             st.dataframe(
@@ -83,13 +83,13 @@ if menu == "Adquisición":
             )
 
 # ===================================================
-# ENTRENAMIENTO
+# ENTRENAMENT
 # ===================================================
 
-elif menu == "Entrenamiento":
+elif menu == "Entrenament":
 
     st.header(
-        "Entrenar modelo"
+        "Entrenar model"
     )
 
     ticker = st.text_input(
@@ -104,7 +104,7 @@ elif menu == "Entrenamiento":
         try:
 
             with st.spinner(
-                "Cargando datos..."
+                "Carregant dades..."
             ):
 
                 df = load_data(
@@ -112,7 +112,7 @@ elif menu == "Entrenamiento":
                 )
 
             with st.spinner(
-                "Entrenando modelo..."
+                "Entrenant model..."
             ):
 
                 accuracy = train(
@@ -121,7 +121,7 @@ elif menu == "Entrenamiento":
                 )
 
             st.success(
-                f"Modelo {ticker.upper()} entrenado y guardado en GitHub"
+                f"Model {ticker.upper()} entrenat i arxivat a GitHub"
             )
 
             st.metric(
@@ -136,13 +136,13 @@ elif menu == "Entrenamiento":
             )
 
 # ===================================================
-# PREDICCIÓN
+# PREDICCIÓ
 # ===================================================
 
-elif menu == "Predicción":
+elif menu == "Predicció":
 
     st.header(
-        "Predicciones"
+        "Generar prediccions"
     )
 
     ticker = st.text_input(
@@ -157,7 +157,7 @@ elif menu == "Predicción":
         try:
 
             with st.spinner(
-                "Generando predicciones..."
+                "Generant prediccions..."
             ):
 
                 df = load_data(
@@ -180,27 +180,27 @@ elif menu == "Predicción":
             with col1:
 
                 st.metric(
-                    "Probabilidad suba",
+                    "Probabilitat de pujada",
                     f"{latest['prob_up']:.2%}"
                 )
 
             with col2:
 
                 st.metric(
-                    "Probabilidad baje",
+                    "Probabilitat de baixada",
                     f"{latest['prob_down']:.2%}"
                 )
 
             if int(latest["signal"]) == 1:
 
                 st.success(
-                    "📈 SEÑAL COMPRA"
+                    "📈 SENYAL COMPRA"
                 )
 
             else:
 
                 st.error(
-                    "📉 SEÑAL VENTA"
+                    "📉 SENYAL VENTA"
                 )
 
         except Exception as e:
